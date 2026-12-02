@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, Outlet } from "react-router";
 
 // Vans data
 const vans = [
@@ -33,10 +33,10 @@ export default function Dashboard() {
         <section>
           <div>
             <h3>
-              Income last <Link to="/host/income">30 days</Link>
+              Income last <Link to="income">30 days</Link>
             </h3>
 
-            <Link to="/host/income">Details</Link>
+            <Link to="income">Details</Link>
           </div>
 
           <p>$2,260</p>
@@ -53,7 +53,7 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <Link to="/host/reviews">Details</Link>
+          <Link to="reviews">Details</Link>
         </section>
       </section>
 
@@ -61,9 +61,9 @@ export default function Dashboard() {
       <section>
         <div>
           <h2>Your listed vans</h2>
-          <Link to="/host/vans">View all</Link>
+          <Link to="vans">View all</Link>
         </div>
-
+        --------------------------------------------------------------
         <ul>
           {vans.map((van) => (
             <li key={van.id}>
@@ -75,12 +75,14 @@ export default function Dashboard() {
                   <p>${van.price}/day</p>
                 </div>
 
-                <Link to={`/host/vans/${van.id}/edit`}>Edit</Link>
+                <Link to={`vans/${van.id}/edit`}>Edit</Link>
               </article>
             </li>
           ))}
         </ul>
       </section>
+
+      <Outlet />
     </>
   );
 }

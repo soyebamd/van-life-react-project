@@ -1,13 +1,13 @@
-import Btn from "./Button.jsx";
+import Btn from "./Button";
 
 import { NavLink } from "react-router";
 
-export default function PostCard({ item }) {
+export default function PostCard({ item, state }) {
   const { name, price, description, imageUrl, type, variant } = item;
 
   return (
     <article className="flex flex-col">
-      <NavLink to={`/vans-details/${item.id}`}>
+      <NavLink to={`/vans-details/${item.id}`} state={state}>
         <img src={imageUrl} alt={name} className="rounded-[5px] w-full" />
 
         <div className="flex font-semibold justify-between text-xl my-2">

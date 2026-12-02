@@ -1,9 +1,10 @@
 import { NavLink } from "react-router";
-
+import Avatar from "../assets/avatar-icon.png";
 export default function Header() {
   return (
     <header className="flex flex-wrap md:flex-nowrap md:justify-between  min-h-22.75 px-5">
       <h1 className="text-2xl  font-inter flex items-center">#VANLIFE</h1>
+
       <ul className="flex gap-4 md:gap-6 items-center font-semibold text-base grid-cols-1">
         <li>
           <NavLink
@@ -59,6 +60,7 @@ export default function Header() {
           </NavLink>
         </li>
       </ul>
+      <img src={Avatar} alt="User Avatar" className="w-6 h-6" />
     </header>
   );
 }

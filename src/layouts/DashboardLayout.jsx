@@ -1,6 +1,8 @@
 import { Outlet } from "react-router";
 import { NavLink } from "react-router";
 
+// only visible for user login
+
 export default function DashboardLayout() {
   return (
     <div>
@@ -8,7 +10,8 @@ export default function DashboardLayout() {
         <ul>
           <li>
             <NavLink
-              to="/host"
+              to="."
+              end
               className={({ isActive }) =>
                 isActive ? "text-orange-500 font-bold" : ""
               }
@@ -19,7 +22,7 @@ export default function DashboardLayout() {
 
           <li>
             <NavLink
-              to="/host/income"
+              to="income"
               className={({ isActive }) =>
                 isActive ? "text-orange-500 font-bold" : ""
               }
@@ -30,7 +33,7 @@ export default function DashboardLayout() {
 
           <li>
             <NavLink
-              to="/host/vans"
+              to="vans"
               className={({ isActive }) =>
                 isActive ? "text-orange-500 font-bold" : ""
               }
@@ -41,7 +44,7 @@ export default function DashboardLayout() {
 
           <li>
             <NavLink
-              to="/host/reviews"
+              to="reviews"
               className={({ isActive }) =>
                 isActive ? "text-orange-500 font-bold" : ""
               }

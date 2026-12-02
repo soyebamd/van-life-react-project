@@ -1,10 +1,16 @@
 import "../server.js";
 import { useState, useEffect } from "react";
-import Btn from "../components/Button.jsx";
-import PostCard from "../components/PostCard.jsx";
+import Btn from "../components/Button";
+import PostCard from "../components/PostCard";
+import { useSearchParams, NavLink } from "react-router";
 
 export default function Vans() {
-  const [list, updatedList] = useState({});
+  const [searchParams, setSearchParams] = useSearchParams();
+  // console.log(searchParams.getAll("type"));
+
+  const type = searchParams.get("type");
+
+  const [list, updatedList] = useState([]);
 
   useEffect(() => {
     fetch("/api/vans/")
@@ -12,8 +18,22 @@ export default function Vans() {
       .then((reuslt) => updatedList(reuslt));
   }, []);
 
-  const getVansList = list.vans?.map((item) => (
-    <PostCard key={item.id} item={item} />
+  const postVariable = list.vans;
+
+  const searchFilter = postVariable?.filter((item) => item.type == type);
+
+  // console.log("search filter result", searchFilter);
+
+  const post = type ? searchFilter : postVariable;
+
+  console.log("is post works?", post);
+
+  const getVansList = post?.map((item) => (
+    <PostCard
+      key={item.id}
+      item={item}
+      state={{ search: `?${searchParams.toString()} `, type }}
+    />
   ));
 
   return (
@@ -22,7 +42,9 @@ export default function Vans() {
         <h1 className="text-3xl  mb-8">Explore our van options</h1>
         <ul className="flex flex-wrap gap-4 justify-center">
           <li>
+            <NavLink to="?type=simple">Simple</NavLink>
             <Btn
+              link="?type=simple"
               variant="simple"
               btnClass=" max-w-[100px]  self-start text-white rounded-md hover:bg-orange3 text-base transition-color duration-400 min-h-8.25"
             >
@@ -31,7 +53,9 @@ export default function Vans() {
           </li>
 
           <li>
+            <NavLink to="?type=luxury">Luxury</NavLink>
             <Btn
+              link="?type=luxury"
               variant="luxury"
               btnClass=" max-w-[100px]  self-start text-white rounded-md hover:bg-orange3 text-base transition-color duration-400 min-h-8.25"
             >
@@ -40,7 +64,9 @@ export default function Vans() {
           </li>
 
           <li>
+            <NavLink to="?type=rugged">Rugged</NavLink>
             <Btn
+              link="?type=rugged"
               variant="rugged"
               btnClass=" max-w-[100px]  self-start text-white rounded-md hover:bg-orange3 text-base transition-color duration-400 min-h-8.25"
             >

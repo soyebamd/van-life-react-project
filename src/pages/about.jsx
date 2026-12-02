@@ -1,4 +1,4 @@
-import Btn from "../components/Button.jsx";
+import Btn from "../components/Button";
 export default function About() {
   return (
     <>
